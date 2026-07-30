@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pocket Ledger — Expense Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="paper">
+    <header class="ledger-head">
+      <div class="brand">
+        <span class="brand-mark">◆</span>
+        <span class="brand-name">Pocket Ledger</span>
+      </div>
+      <p class="tagline">A running account of where it all goes.</p>
+    </header>
+
+    <section class="balance-block">
+      <div class="balance-main">
+        <span class="balance-label">Balance on hand</span>
+        <span class="balance-amount" id="balanceAmount">$0.00</span>
+      </div>
+      <div class="balance-stats">
+        <div class="stat">
+          <span class="stat-label">In</span>
+          <span class="stat-value income" id="totalIncome">$0.00</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Out</span>
+          <span class="stat-value expense" id="totalExpense">$0.00</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="entry-form">
+      <h2 class="section-title">Add an entry</h2>
+      <form id="entryForm">
+        <div class="field-row">
+          <input type="text" id="entryName" placeholder="What was it?" required autocomplete="off">
+          <input type="number" id="entryAmount" placeholder="0.00" step="0.01" required>
+        </div>
+        <div class="field-row">
+          <select id="entryCategory">
+            <option value="Food">Food</option>
+            <option value="Transport">Transport</option>
+            <option value="Housing">Housing</option>
+            <option value="Fun">Fun</option>
+            <option value="Study">Study</option>
+            <option value="Other">Other</option>
+          </select>
+          <div class="toggle-group">
+            <button type="button" class="toggle-btn active" data-type="expense">Spent</button>
+            <button type="button" class="toggle-btn" data-type="income">Received</button>
+          </div>
+        </div>
+        <button type="submit" class="add-btn">Add to ledger</button>
+      </form>
+    </section>
+
+    <section class="breakdown">
+      <h2 class="section-title">By category</h2>
+      <div id="categoryBars" class="category-bars">
+        <p class="empty-note">Nothing logged yet — add an entry to see the breakdown.</p>
+      </div>
+    </section>
+
+    <section class="transactions">
+      <h2 class="section-title">Ledger entries</h2>
+      <div id="transactionList" class="transaction-list">
+        <p class="empty-note">Your ledger is empty. First entry goes above.</p>
+      </div>
+    </section>
+
+    <footer class="ledger-foot">
+      <span>Stored locally in your browser · nothing leaves this page</span>
+    </footer>
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>
